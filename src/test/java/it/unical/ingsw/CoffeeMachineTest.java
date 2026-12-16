@@ -60,6 +60,41 @@ public class CoffeeMachineTest {
 
 
 
+    @Test
+    void RifornimentoCaffeMinoreOInferioreA0Grammi(){
+        assertThrows(IllegalArgumentException.class, () -> cf.refillBeans(-1));
+        assertThrows(IllegalArgumentException.class, () -> cf.refillBeans(0));
+    }
+
+
+    @Test
+    void RifornimentoCaffeSuperioreAllaCapacitaMax(){
+        assertThrows(IllegalStateException.class, () -> cf.refillBeans(91));
+
+    }
+
+    @Test
+    void RifornimentoCaffePariAllaCapMax(){
+        assertDoesNotThrow(() -> cf.refillBeans(90));
+
+    }
+
+
+    @Test
+    void RifornimentoCaffeCheSuperaLaCapacitaMax(){
+        cf.refillBeans(50);
+        cf.refillBeans(40);
+        assertThrows(IllegalStateException.class, ()-> cf.refillBeans(10));
+    }
+
+
+
+
+
+
+
+
+
 
 
 
