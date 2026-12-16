@@ -3,6 +3,7 @@ package it.unical.ingsw;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CoffeeMachineTest {
@@ -21,11 +22,47 @@ public class CoffeeMachineTest {
     }
 
     @Test
-    void CreazioneMacchinaCaffeConCapacitaCaffèMinoreOInferioreA0(){
+    void CreazioneMacchinaCaffeConCapacitaCaffeMinoreOInferioreA0(){
         assertThrows(IllegalArgumentException.class, ()->new CoffeeMachine(30,-1));
         assertThrows(IllegalArgumentException.class, ()->new CoffeeMachine(30,0));
 
     }
+
+    @Test
+    void RifornimentoAcquaMinoreOInferioreA0Millilitri(){
+        assertThrows(IllegalArgumentException.class, () -> cf.refillWater(-1));
+        assertThrows(IllegalArgumentException.class, () -> cf.refillWater(0));
+    }
+
+    @Test
+    void RifornimentoAcquaSuperioreAllaCapacitaMax(){
+        assertThrows(IllegalStateException.class, () -> cf.refillWater(201));
+
+    }
+
+    @Test
+    void RifornimentoAcquaPariAllaCapMax(){
+        assertDoesNotThrow(() -> cf.refillWater(200));
+
+    }
+
+
+    @Test
+    /*
+    BUG: Se il serbatoio è pieno, puoi comunque rifornirlo basta che metti un numero di millilitri
+    inferirore alla capacità massima. NON VA BENE
+    */
+    void RifornimentoAcquaCheSuperaLaCapacitaMax(){
+        cf.refillWater(100);
+        cf.refillWater(100);
+        assertThrows(IllegalStateException.class, ()-> cf.refillWater(20));
+    }
+
+
+
+
+
+
 
 
 
