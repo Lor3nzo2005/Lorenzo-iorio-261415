@@ -111,6 +111,15 @@ public class CoffeeMachineTest {
     }
 
 
+    @Test
+    void VerificaCorrettoAnnullamentoDiUnOperazione(){
+
+        cf.insertCoin(20);
+        assertAll(
+                () -> assertEquals(20,cf.cancel()),
+                () -> assertEquals(0,cf.getCredit())
+        );
+    }
 
 
 
