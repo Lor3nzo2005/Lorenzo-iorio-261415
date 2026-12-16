@@ -3,8 +3,7 @@ package it.unical.ingsw;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CoffeeMachineTest {
     private CoffeeMachine cf;
@@ -86,6 +85,32 @@ public class CoffeeMachineTest {
         cf.refillBeans(40);
         assertThrows(IllegalStateException.class, ()-> cf.refillBeans(10));
     }
+
+
+    @Test //BUG: La moneta di 2,00 euro (ossia 200) non è accettata dalla macchinetta
+    void VerificaCorrettaAccettazioneDelleMoneteConsentite(){
+
+        assertAll(
+                ()->assertDoesNotThrow( ()->cf.insertCoin(10)),
+                ()->assertDoesNotThrow( ()->cf.insertCoin(20)),
+                ()->assertDoesNotThrow( ()->cf.insertCoin(50)),
+                ()->assertDoesNotThrow( ()->cf.insertCoin(100)),
+                ()->assertDoesNotThrow( ()->cf.insertCoin(200))
+        );
+    }
+
+    @Test
+    void VerificaCorrettaNonAccettazioneDelleMoneteNonConsentite(){
+
+        assertAll(
+                ()->assertThrows(IllegalArgumentException.class, ()->cf.insertCoin(5)),
+                ()->assertThrows(IllegalArgumentException.class, ()->cf.insertCoin(1))
+
+        );
+
+    }
+
+
 
 
 
