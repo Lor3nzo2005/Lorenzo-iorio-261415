@@ -121,20 +121,13 @@ public class CoffeeMachineTest {
         );
     }
 
+    @Test //BUG: Non consnete di aqcuistare bevande con prezzo pari al credito presente
+    void AcquistoBevandaConPrezzoPariAlCredito(){
+        cf.insertCoin(100);
+        cf.refillWater(100);
+        cf.refillBeans(50);
 
+        assertDoesNotThrow( ()-> cf.brew(Beverage.ESPRESSO));
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    }
 }
